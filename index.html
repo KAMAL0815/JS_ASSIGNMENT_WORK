@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS Assignment Solutions</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f0f8ff;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #2c3e50;
+    }
+
+    .container {
+      margin: 20px 0;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      background: #3498db;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+
+    #output {
+      margin-top: 20px;
+      padding: 20px;
+      border: 2px solid #3498db;
+      border-radius: 10px;
+      background: white;
+      font-size: 16px;
+      min-height: 50px;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <h1>JS Assignment Solutions</h1>
+  <p>All Questions & Answers</p>
+
+  <div class="container">
+    <button onclick="q1()">1. Divisible by 6 & 9</button>
+    <button onclick="q2()">2. Eligible to Vote</button>
+    <button onclick="q3()">3. Relational Operators</button>
+    <button onclick="q4()">4. Grading System</button>
+    <button onclick="q5()">5. Character to Value</button>
+    <button onclick="q6()">6. Largest of Three</button>
+    <button onclick="q7()">7. Second Smallest</button>
+    <button onclick="q8()">8. Triangle Type</button>
+    <hr>
+    <button onclick="q9()">9. Count Digits</button>
+    <button onclick="q10()">10. Count 5’s</button>
+    <button onclick="q11()">11. Sum of Even Numbers</button>
+    <button onclick="q12()">12. Sum of Digits</button>
+    <button onclick="q13()">13. Pattern Printing</button>
+    <button onclick="q14()">14. Prime Number Check</button>
+    <button onclick="q15()">15. Print 1 to N</button>
+    <button onclick="q16()">16. Multiplication Table</button>
+  </div>
+
+  <div id="output"></div>
+
+  <script>
+    let output = document.getElementById("output");
+
+    function q1() {
+      let n = +prompt("Enter a number: ");
+      output.innerText = (n % 6 === 0 && n % 9 === 0)
+        ? `${n} is divisible by both 6 and 9`
+        : `${n} is not divisible by both 6 and 9`;
+    }
+
+    function q2() {
+      let age = +prompt("Enter age: ");
+      output.innerText = (age >= 18) ? "Eligible to vote" : "Not eligible to vote";
+    }
+
+    function q3() {
+      let X = +prompt("Enter X: ");
+      let Y = +prompt("Enter Y: ");
+      output.innerText = (X < Y) ? "X is smaller than Y" : (X > Y) ? "X is greater than Y" : "X is equal to Y";
+    }
+
+    function q4() {
+      let M = +prompt("Enter marks (out of 50): ");
+      let grade;
+      switch (Math.floor(M / 10)) {
+        case 0: case 1: grade = "E"; break;
+        case 2: grade = "D"; break;
+        case 3: grade = "C"; break;
+        case 4: grade = "B"; break;
+        case 5: grade = "A"; break;
+        default: grade = "Invalid Marks";
+      }
+      output.innerText = "Grade: " + grade;
+    }
+
+    function q5() {
+      let ch = prompt("Enter a character: ");
+      switch (ch) {
+        case 'P': case 'p': output.innerText = "PrepBytes"; break;
+        case 'Z': case 'z': output.innerText = "Zenith"; break;
+        case 'E': case 'e': output.innerText = "Expert Coder"; break;
+        case 'D': case 'd': output.innerText = "Data Structure"; break;
+        default: output.innerText = "Invalid Input";
+      }
+    }
+
+    function q6() {
+      let a = +prompt("Enter first number: ");
+      let b = +prompt("Enter second number: ");
+      let c = +prompt("Enter third number: ");
+      if (a === b && b === c) {
+        output.innerText = "All numbers are same";
+      } else {
+        output.innerText = "Largest number is " + Math.max(a, b, c);
+      }
+    }
+
+    function q7() {
+      let arr = [
+        +prompt("Enter first number: "),
+        +prompt("Enter second number: "),
+        +prompt("Enter third number: ")
+      ];
+      arr.sort((x, y) => x - y);
+      output.innerText = "Second smallest is " + arr[1];
+    }
+
+    function q8() {
+      let a1 = +prompt("Enter first angle: ");
+      let b1 = +prompt("Enter second angle: ");
+      let c1 = +prompt("Enter third angle: ");
+      if (a1 + b1 + c1 === 180) {
+        if (a1 < 90 && b1 < 90 && c1 < 90) output.innerText = "Acute Triangle";
+        else if (a1 === 90 || b1 === 90 || c1 === 90) output.innerText = "Right Triangle";
+        else output.innerText = "Obtuse Triangle";
+      } else {
+        output.innerText = "Invalid Triangle";
+      }
+    }
+
+    function q9() {
+      let num = +prompt("Enter number: "), count = 0, temp = num;
+      while (temp > 0) {
+        count++;
+        temp = Math.floor(temp / 10);
+      }
+      output.innerText = "Number of digits: " + count;
+    }
+
+    function q10() {
+      let num = +prompt("Enter number: "), count5 = 0, t = num;
+      while (t > 0) {
+        if (t % 10 === 5) count5++;
+        t = Math.floor(t / 10);
+      }
+      output.innerText = "Number of 5's: " + count5;
+    }
+
+    function q11() {
+      let N = +prompt("Enter N: "), sum = 0;
+      for (let i = 2; i <= N; i += 2) sum += i;
+      output.innerText = "Sum of even numbers: " + sum;
+    }
+
+    function q12() {
+      let num = +prompt("Enter number: "), sum = 0;
+      while (num > 0) {
+        sum += num % 10;
+        num = Math.floor(num / 10);
+      }
+      output.innerText = "Sum of digits: " + sum;
+    }
+
+    function q13() {
+      let lines = +prompt("Enter number of lines: ");
+      let str = "";
+      for (let i = 1; i <= lines; i++) {
+        str += "*".repeat(i) + "\n";
+      }
+      output.innerText = str;
+    }
+
+    function q14() {
+      let n = +prompt("Enter number: ");
+      let isPrime = true;
+      if (n <= 1) isPrime = false;
+      for (let i = 2; i * i <= n; i++) {
+        if (n % i === 0) {
+          isPrime = false;
+          break;
+        }
+      }
+      output.innerText = isPrime ? "Prime Number" : "Not Prime Number";
+    }
+
+    function q15() {
+      let N = +prompt("Enter N: ");
+      let nums = "";
+      for (let i = 1; i <= N; i++) {
+        nums += i + " ";
+      }
+      output.innerText = nums;
+    }
+
+    function q16() {
+      let num = +prompt("Enter number: "), table = "";
+      for (let i = 1; i <= 10; i++) {
+        table += `${num} x ${i} = ${num * i}\n`;
+      }
+      output.innerText = table;
+    }
+  </script>
+</body>
+</html>
